@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+.DS_Store
+node_modules/
+.env
+client/.env
+server/.env

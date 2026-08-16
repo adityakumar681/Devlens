@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: devlens-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: EMBEDDING_API_KEY
+        sync: false
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: EMBEDDING_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta
+      - key: EMBEDDING_DIMENSIONS
+        value: 768
+      - key: EMBEDDING_REQUESTS_PER_MINUTE
+        value: 80
+      - key: RAG_TOP_K
+        value: 6
+      - key: VECTOR_SEARCH_INDEX
+        value: code_chunks_vector
+      - key: CLIENT_URL
+        sync: false
+      - key: MAX_FILE_SIZE_MB
+        value: 20

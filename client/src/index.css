@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply border-slate-200; }
+  html { @apply scroll-smooth; }
+  body { @apply bg-stone-50 font-sans text-slate-900 antialiased; }
+  button, input, textarea { font: inherit; }
+  ::selection { @apply bg-orange-200 text-orange-950; }
+}
+
+@layer components {
+  .page-shell { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-xl border border-stone-200 bg-white; }
+  .focus-ring { @apply outline-none ring-orange-600/20 transition focus:border-orange-500 focus:ring-4; }
+  .markdown { @apply min-w-0 break-words text-sm leading-7 text-slate-700; overflow-wrap: anywhere; }
+  .markdown > :first-child { @apply mt-0; }
+  .markdown h1 { @apply mb-4 mt-7 break-words text-xl font-semibold tracking-tight text-slate-900; }
+  .markdown h2 { @apply mb-3 mt-6 break-words text-lg font-semibold text-slate-900; }
+  .markdown h3 { @apply mb-2 mt-5 break-words text-base font-semibold text-slate-900; }
+  .markdown p { @apply my-3; }
+  .markdown ul { @apply my-3 list-disc space-y-1 pl-5 sm:pl-6; }
+  .markdown ol { @apply my-3 list-decimal space-y-1 pl-5 sm:pl-6; }
+  .markdown a { @apply break-all font-medium text-orange-700 underline; }
+  .markdown code:not(pre code) { @apply rounded bg-orange-50 px-1.5 py-0.5 text-orange-800; }
+  .markdown blockquote { @apply my-4 border-l-4 border-orange-300 pl-4 text-slate-600; }
+  .markdown pre { @apply max-w-full overflow-x-auto; }
+  .markdown img { @apply h-auto max-w-full; }
+  .markdown-table-scroll { @apply my-5 max-w-full overflow-x-auto rounded-lg border border-stone-200; }
+  .markdown table { @apply m-0 min-w-[560px] w-full border-collapse text-left text-xs; }
+  .markdown thead { @apply bg-stone-50 text-slate-700; }
+  .markdown th { @apply border border-stone-200 px-3 py-2 font-semibold; }
+  .markdown td { @apply border border-stone-200 px-3 py-2 align-top; }
+  .markdown hr { @apply my-7 border-stone-200; }
+  .mermaid-diagram svg { @apply mx-auto block h-auto min-w-[560px] max-w-none; }
+}
+
+@media (min-width: 768px) {
+  .mermaid-diagram svg { min-width: 0; max-width: 100%; }
+}
+
+body .Toastify__toast-container {
+  --toastify-toast-width: min(292px, calc(100vw - 24px));
+  --toastify-container-width: min(292px, calc(100vw - 24px));
+  width: min(292px, calc(100vw - 24px));
+  padding: 0;
+}
+body .Toastify__toast-container--bottom-right { right: 16px; bottom: 16px; left: auto; }
+body .Toastify__toast {
+  min-height: 46px;
+  margin-bottom: 8px;
+  border: 1px solid #eee9e4;
+  border-radius: 14px;
+  padding: 9px 11px;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 12px 30px -18px rgba(15, 23, 42, .42), 0 2px 8px -5px rgba(15, 23, 42, .12);
+  font-family: Inter, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: #334155;
+}
+body .Toastify__toast--success { border-color: #fed7aa; }
+body .Toastify__toast--error { border-color: #fecaca; }
+body .Toastify__toast-body { margin: 0; padding: 0; line-height: 18px; }
+body .Toastify__toast-icon { width: 21px; margin-inline-end: 9px; }
+.toast-icon { display: flex; height: 21px; width: 21px; align-items: center; justify-content: center; border-radius: 999px; font-size: 12px; }
+.toast-icon-success { background: #f97316; color: #fff; box-shadow: 0 2px 5px rgba(249, 115, 22, .25); }
+.toast-icon-error { background: #fef2f2; color: #dc2626; }
+
+@media (max-width: 480px) {
+  body .Toastify__toast-container--bottom-right { right: 10px; bottom: 10px; left: auto; }
+}
+
+@keyframes review-progress {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(410%); }
+}
